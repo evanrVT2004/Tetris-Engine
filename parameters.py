@@ -1,0 +1,7 @@
+# Parameters for Tetris Engine
+
+WINDOW_WIDTH = 300
+WINDOW_HEIGHT = 600
+CELL_SIZE = 30
+
+DOWN_PIECE_SPEED = 1000 # ms

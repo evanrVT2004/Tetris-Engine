@@ -6,6 +6,7 @@
 # TODO: Add possible game states
 
 import tkinter as tk
+from parameters import *
 
 class Controller():
 
@@ -18,7 +19,7 @@ class Controller():
 
         # DEBUG:
         # Start timer
-        self.downPieceTimer = 1000
+        self.downPieceTimer = DOWN_PIECE_SPEED
         self.downPieceTimerId = self.window.after(self.downPieceTimer, self.down_arrow, None) 
 
     # Left arrow

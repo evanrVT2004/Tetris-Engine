@@ -4,6 +4,7 @@ from GUI.GameBoard import GameBoard, ScoreBoard
 from GUI.Controller import Controller
 from Game.Game import Game
 from Game.Piece import Piece
+from parameters import *
 
 ## Main Function to Display the Game Board and Score Board ##
 if __name__ == "__main__":
@@ -11,7 +12,7 @@ if __name__ == "__main__":
     window = tk.Tk()
     window.title("|_|TETRIS|_|")
 
-    canvas = tk.Canvas(window, width=300, height=600, bg="black")
+    canvas = tk.Canvas(window, width= WINDOW_WIDTH, height= WINDOW_HEIGHT, bg="black")
     canvas.grid(row=0, column=0, padx=10, pady=10)
 
     # Make game board and score board
@@ -22,8 +23,8 @@ if __name__ == "__main__":
     score_label = tk.Label(window, text = "Score: 0", font=("Times New Roman", 18))
     score_label.grid(row=0, column=1, padx=10, pady=20)
 
-    cell_width = 300 // game_board.width
-    cell_height = 600 // game_board.height
+    cell_width = WINDOW_WIDTH // game_board.width
+    cell_height = WINDOW_HEIGHT // game_board.height
 
     for row in range(game_board.height):
         for column in range(game_board.width):
@@ -37,7 +38,7 @@ if __name__ == "__main__":
     game = Game()
     controller = Controller(window, game, game_board)
 
-    pos = [(0,0), (0,30), (30,0)]
+    pos = [(0,0), (0,CELL_SIZE), (CELL_SIZE,0)]
     piece = Piece(pos)
     game.addPiece(piece)
     game.currentPiece = piece
