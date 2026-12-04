@@ -1,5 +1,6 @@
 ## Written by: Evan Ridinger ##
 ## Game Board Code for the Tetris Engine ##
+from parameters import *
 
 class GameBoard:
 
@@ -36,9 +37,9 @@ class GameBoard:
             if all(self.grid[row]) == 1:
                 self.grid[row] = [0 for _ in range(self.width)]
 
-    # TODO
+    # TODO: Different colors
     def showPieces(self, pieces):
-        offset = 30 # Cell size 
+        offset = CELL_SIZE
         for piece in pieces:
             for pos in piece.pos:
                 self.canvas.create_rectangle(pos[0], pos[1], pos[0]+offset, pos[1]+offset, outline="white", fill="green")

@@ -1,18 +1,28 @@
 from Game.Piece import Piece
 from parameters import *
 
+from enum import Enum
+
 # Game Loop
 # Collect input
 # Update game state
 # Alert GUI
+
+# Simple enum for movement direction
+class Direction(Enum):
+    DOWN = 0
+    LEFT = 1
+    RIGHT = 2
 
 class Game:
     def __init__(self):
         #self.state = GameBoard() # TODO: Implement game board state? Maybe?
         self.pieces = []
         self.currentPiece = Piece([])
+        self.pieceTable = [[0 for _ in range(WINDOW_WIDTH // CELL_SIZE)] for _ in range(WINDOW_HEIGHT // CELL_SIZE)] # TODO: Experimental hash table
 
     # Overloaded functions to add Piece directly
+    # TODO: These functions are old
     def addPiece(self, piece):
         if piece not in self.pieces:
             self.pieces.append(piece)
@@ -21,25 +31,33 @@ class Game:
         if piece in self.pieces:
             self.pieces.remove(piece)
 
+    # Moving piece functions
     def shiftDownPiece(self, piece):
-        # TODO: Check if hit bottom or another piece, then stop and set current piece to new random piece
         if piece in self.pieces:
-            if not piece.hitBottom():
+            if not piece.hitBottom() and not self.collision(piece, Direction.DOWN):
+                self.removePieceTable(piece)
                 piece.shiftDown()
+                self.addPieceTable(piece)
             else:
                 self.makeNewPiece()
 
     def shiftRightPiece(self, piece):
-        if piece in self.pieces and not piece.hitRightSide():
+        if piece in self.pieces and not piece.hitRightSide() and not self.collision(piece, Direction.RIGHT):
+            self.removePieceTable(piece)
             piece.shiftRight()
+            self.addPieceTable(piece)
 
     def shiftLeftPiece(self, piece):
-        if piece in self.pieces and not piece.hitLeftSide():
+        if piece in self.pieces and not piece.hitLeftSide() and not self.collision(piece, Direction.LEFT):
+            self.removePieceTable(piece)
             piece.shiftLeft()
+            self.addPieceTable(piece)
 
     def rotatePiece(self, piece):
         if piece in self.pieces:
+            self.removePieceTable(piece)
             piece.rotate()
+            self.addPieceTable(piece)
 
     # Makes new current piece at top of board
     def makeNewPiece(self):
@@ -49,6 +67,41 @@ class Game:
         pos = [(WINDOW_TOP, WINDOW_LEFT), (WINDOW_TOP, WINDOW_LEFT + CELL_SIZE), (WINDOW_TOP + CELL_SIZE, WINDOW_LEFT)]
         self.currentPiece = Piece(pos)
         self.pieces.append(self.currentPiece)
+        self.addPieceTable(self.currentPiece)
+
+    # These functions keep track of where pieces are, and if there are collisions between pieces
+    def addPieceTable(self, piece: Piece):
+        for pos_el in piece.pos:
+            self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] += 1
+
+    def removePieceTable(self, piece: Piece):
+        for pos_el in piece.pos:
+            if self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] > 0:
+                self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] -= 1
+
+    def collision(self, piece: Piece, direction: Direction) -> bool:
+        # Remove itself to avoid self collision
+        collisionFound = False
+        self.removePieceTable(piece)
+
+        # Check if piece in direction
+        for pos_el in piece.pos:
+            if direction == Direction.DOWN:
+                if self.pieceTable[pos_el[1] // CELL_SIZE + 1][pos_el[0] // CELL_SIZE] >= 1:
+                    collisionFound = True
+                    break
+            elif direction == Direction.LEFT:
+                if self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE - 1] >= 1:
+                    collisionFound = True
+                    break
+            elif direction == Direction.RIGHT:
+                if self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE + 1] >= 1:
+                    collisionFound = True
+                    break
+
+        # Restore piece
+        self.addPieceTable(piece)
+        return collisionFound
 
     # Checks for full rows
     # def updateGameBoard(self):
