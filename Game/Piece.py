@@ -31,3 +31,22 @@ class Piece:
             for x, y in self.pos
         ]
         return self
+
+    def hitBottom(self):
+        max_y = max(y for _, y in self.pos)
+        if (max_y >= WINDOW_BOTTOM - CELL_SIZE):
+            return True
+        return False
+
+    def hitLeftSide(self):
+        min_x = min(x for x, _ in self.pos)
+        if (min_x < WINDOW_LEFT + CELL_SIZE):
+            return True
+        return False
+
+    def hitRightSide(self):
+        max_x = max(x for x, _ in self.pos)
+        if (max_x > WINDOW_RIGHT - CELL_SIZE*2):
+            return True
+        return False
+

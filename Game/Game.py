@@ -1,19 +1,17 @@
 from Game.Piece import Piece
+from parameters import *
 
 # Game Loop
 # Collect input
 # Update game state
 # Alert GUI
 
-# TODO: Put in GameBoard instead?
-
 class Game:
     def __init__(self):
-        #self.state = GameBoard() # TODO: Implement game board state
+        #self.state = GameBoard() # TODO: Implement game board state? Maybe?
         self.pieces = []
         self.currentPiece = Piece([])
 
-    # TODO : Check for bottom of screen
     # Overloaded functions to add Piece directly
     def addPiece(self, piece):
         if piece not in self.pieces:
@@ -26,15 +24,17 @@ class Game:
     def shiftDownPiece(self, piece):
         # TODO: Check if hit bottom or another piece, then stop and set current piece to new random piece
         if piece in self.pieces:
-
-            piece.shiftDown()
+            if not piece.hitBottom():
+                piece.shiftDown()
+            else:
+                self.makeNewPiece()
 
     def shiftRightPiece(self, piece):
-        if piece in self.pieces:
+        if piece in self.pieces and not piece.hitRightSide():
             piece.shiftRight()
 
     def shiftLeftPiece(self, piece):
-        if piece in self.pieces:
+        if piece in self.pieces and not piece.hitLeftSide():
             piece.shiftLeft()
 
     def rotatePiece(self, piece):
@@ -43,8 +43,12 @@ class Game:
 
     # Makes new current piece at top of board
     def makeNewPiece(self):
-         
-        pass
+        # First make random position
+        # Top left corner of each cell
+        # TODO: Choose from library of pieces
+        pos = [(WINDOW_TOP, WINDOW_LEFT), (WINDOW_TOP, WINDOW_LEFT + CELL_SIZE), (WINDOW_TOP + CELL_SIZE, WINDOW_LEFT)]
+        self.currentPiece = Piece(pos)
+        self.pieces.append(self.currentPiece)
 
     # Checks for full rows
     # def updateGameBoard(self):
