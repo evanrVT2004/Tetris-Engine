@@ -17,7 +17,7 @@ class Direction(Enum):
 class Game:
     def __init__(self):
         #self.state = GameBoard() # TODO: Implement game board state? Maybe?
-        self.pieces = []
+        self.pieces = [] # TODO: May be depracated
         self.currentPiece = Piece([])
         self.pieceTable = [[0 for _ in range(WINDOW_WIDTH // CELL_SIZE)] for _ in range(WINDOW_HEIGHT // CELL_SIZE)] # TODO: Experimental hash table
 
@@ -39,6 +39,7 @@ class Game:
                 piece.shiftDown()
                 self.addPieceTable(piece)
             else:
+                self.removeFullRows()
                 self.makeNewPiece()
 
     def shiftRightPiece(self, piece):
@@ -73,6 +74,9 @@ class Game:
     def addPieceTable(self, piece: Piece):
         for pos_el in piece.pos:
             self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] += 1
+            # DEBUG
+            if self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] > 1:
+                raise ValueError("More than one piece in a location")
 
     def removePieceTable(self, piece: Piece):
         for pos_el in piece.pos:
@@ -103,6 +107,26 @@ class Game:
         self.addPieceTable(piece)
         return collisionFound
 
+    def removeFullRows(self):
+        for row in range(len(self.pieceTable)):
+            if all(self.pieceTable[row]):
+                # Full row
+                # Make row zero and move rows down
+                
+                #self.pieceTable[row] = [0 for _ in range(len(self.pieceTable[row]))]
+                currRow = row
+                # TODO: Optimization - check if row is zero?
+                for moveRow in range(row - 1, 0, -1):
+
+                    self.pieceTable[currRow] = self.pieceTable[moveRow].copy()
+                    currRow = moveRow
+
+                    # Stop if row was empty
+                    if not any(self.pieceTable[moveRow]):
+                        break
+
+                # Top row should be all zeros
+                # TODO?
     # Checks for full rows
     # def updateGameBoard(self):
     #     self.state.remove_full_rows()
