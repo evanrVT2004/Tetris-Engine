@@ -37,11 +37,12 @@ if __name__ == "__main__":
     # DEBUG
     game = Game()
     controller = Controller(window, game, game_board)
+    game.makeNewPiece() # DEBUG: Correct way to start?
 
-    pos = [(0,0), (0,CELL_SIZE), (CELL_SIZE,0)]
-    piece = Piece(pos)
-    game.addPiece(piece)
-    game.currentPiece = piece
+    # pos = [(0,0), (0,CELL_SIZE), (CELL_SIZE,0)]
+    # piece = Piece(pos)
+    # game.addPiece(piece)
+    # game.currentPiece = piece
 
     window.bind("<Up>", controller.up_arrow)
     window.bind("<Down>", controller.down_arrow)

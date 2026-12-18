@@ -1,4 +1,5 @@
 from Game.Piece import Piece
+from Game.pieces_library import makePiece
 from parameters import *
 
 from enum import Enum
@@ -64,9 +65,9 @@ class Game:
     def makeNewPiece(self):
         # First make random position
         # Top left corner of each cell
-        # TODO: Choose from library of pieces
-        pos = [(WINDOW_TOP, WINDOW_LEFT), (WINDOW_TOP, WINDOW_LEFT + CELL_SIZE), (WINDOW_TOP + CELL_SIZE, WINDOW_LEFT)]
-        self.currentPiece = Piece(pos)
+        # TODO: Correct offsest?
+        # DEBUG: Test each piece
+        self.currentPiece = makePiece((WINDOW_TOP, WINDOW_LEFT)) # Get from pieces library
         self.pieces.append(self.currentPiece)
         self.addPieceTable(self.currentPiece)
 
