@@ -19,8 +19,9 @@ class Game:
     def __init__(self):
         #self.state = GameBoard() # TODO: Implement game board state? Maybe?
         self.pieces = [] # TODO: May be depracated
-        self.currentPiece = Piece([])
-        self.pieceTable = [[0 for _ in range(WINDOW_WIDTH // CELL_SIZE)] for _ in range(WINDOW_HEIGHT // CELL_SIZE)] # TODO: Experimental hash table
+        self.currentPiece = Piece([], "")
+        self.pieceTable = [[0 for _ in range(WINDOW_WIDTH // CELL_SIZE)] for _ in range(WINDOW_HEIGHT // CELL_SIZE)] # TODO: Experimental hash table - UPDATE: Works!
+        self.colorTable = [[0 for _ in range(WINDOW_WIDTH // CELL_SIZE)] for _ in range(WINDOW_HEIGHT // CELL_SIZE)] # Table holding cell colors
 
     # Overloaded functions to add Piece directly
     # TODO: These functions are old
@@ -75,6 +76,7 @@ class Game:
     def addPieceTable(self, piece: Piece):
         for pos_el in piece.pos:
             self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] += 1
+            self.colorTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] = piece.color
             # DEBUG
             if self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] > 1:
                 raise ValueError("More than one piece in a location")
@@ -83,6 +85,7 @@ class Game:
         for pos_el in piece.pos:
             if self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] > 0:
                 self.pieceTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] -= 1
+                self.colorTable[pos_el[1] // CELL_SIZE][pos_el[0] // CELL_SIZE] = 0
 
     def collision(self, piece: Piece, direction: Direction) -> bool:
         # Remove itself to avoid self collision

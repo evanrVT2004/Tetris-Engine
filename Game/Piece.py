@@ -1,8 +1,9 @@
 from parameters import *
 
 class Piece:
-    def __init__(self, pos):
+    def __init__(self, pos, color):
         self.pos = [tuple(cell) for cell in pos]
+        self.color = color
 
     def shiftDown(self):
         for i, pos in enumerate(self.pos):

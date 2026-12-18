@@ -44,8 +44,9 @@ class GameBoard:
             for pos in piece.pos:
                 self.canvas.create_rectangle(pos[0], pos[1], pos[0]+offset, pos[1]+offset, outline="white", fill="green")
 
-    # TODO: Different colors
-    def showCells(self, cells: list[int, int]):
+    # Cells: Each cell and if block there
+    # Colors: Each cell and if a specfic color there
+    def showCells(self, cells: list[int, int], colors):
         if cells is None:
             return
 
@@ -53,7 +54,8 @@ class GameBoard:
             for x, cell in enumerate(row):
                 pos = (WINDOW_LEFT + x * CELL_SIZE, WINDOW_TOP + y * CELL_SIZE)
                 if (cell): # Draw block there
-                    self.canvas.create_rectangle(pos[0], pos[1], pos[0]+CELL_SIZE, pos[1]+CELL_SIZE, outline="white", fill="green")
+                    fillColor = colors[y][x] # Get color from color table
+                    self.canvas.create_rectangle(pos[0], pos[1], pos[0]+CELL_SIZE, pos[1]+CELL_SIZE, outline="white", fill=fillColor)
 
     def clear(self):
         self.canvas.delete("all")

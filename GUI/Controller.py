@@ -27,13 +27,13 @@ class Controller():
         self.model.shiftLeftPiece(self.model.currentPiece)
         self.view.clear()
         #self.view.showPieces(self.model.pieces)
-        self.view.showCells(self.model.pieceTable)
+        self.view.showCells(self.model.pieceTable, self.model.colorTable)
 
     def right_arrow(self, event):
         self.model.shiftRightPiece(self.model.currentPiece)
         self.view.clear()
         #self.view.showPieces(self.model.pieces)
-        self.view.showCells(self.model.pieceTable)
+        self.view.showCells(self.model.pieceTable, self.model.colorTable)
 
     def down_arrow(self, event):
         #self.model.move_down()
@@ -42,7 +42,7 @@ class Controller():
         self.model.shiftDownPiece(self.model.currentPiece)
         self.view.clear()
         #self.view.showPieces(self.model.pieces)
-        self.view.showCells(self.model.pieceTable)
+        self.view.showCells(self.model.pieceTable, self.model.colorTable)
 
         # DEBUG
         # Start new timer
@@ -52,7 +52,7 @@ class Controller():
         self.model.rotatePiece(self.model.currentPiece)
         self.view.clear()
         #self.view.showPieces(self.model.pieces)
-        self.view.showCells(self.model.pieceTable)
+        self.view.showCells(self.model.pieceTable, self.model.colorTable)
 
     def space(self):
         self.model.place()
